@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DashDonate</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-glow"></div>
+
+  <header class="glass topbar">
+    <div class="logo">◆ DashDonate</div>
+    <div class="status">● DEMO ONLINE</div>
+  </header>
+
+  <main>
+    <section class="glass donate-card">
+      <div class="tag">GEOMETRY DASH EDITION</div>
+      <h1>Поддержи <span>стрим!</span></h1>
+      <p class="subtitle">Твой донат появится прямо на экране</p>
+
+      <form id="donateForm">
+        <label>Твоё имя</label>
+        <input id="nickname" placeholder="Например, Player">
+
+        <label>Сумма доната</label>
+        <input id="amount" type="number" min="1" max="100000" placeholder="100">
+
+        <label>Сообщение</label>
+        <textarea id="message" maxlength="200" placeholder="Напиши что-нибудь..."></textarea>
+
+        <button type="submit">Отправить донат ↗</button>
+      </form>
+
+      <div class="secure">✦ Демонстрационная версия — без реальных платежей</div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

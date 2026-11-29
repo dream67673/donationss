@@ -1,0 +1,374 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 10% 10%, #5731a7 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 80%, #087d91 0%, transparent 45%),
+    linear-gradient(135deg, #080913, #111329);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, transparent, #05061099);
+  z-index: -1;
+}
+
+.glass,
+.topbar,
+.donate-card,
+.player,
+.chat-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.16),
+    rgba(255,255,255,.035)
+  );
+  border: 1px solid rgba(255,255,255,.2);
+  backdrop-filter: blur(35px) saturate(180%);
+  -webkit-backdrop-filter: blur(35px) saturate(180%);
+  box-shadow:
+    0 25px 70px rgba(0,0,0,.35),
+    inset 0 1px 1px rgba(255,255,255,.3);
+}
+
+.topbar {
+  width: min(1150px, calc(100% - 35px));
+  height: 75px;
+  margin: 25px auto;
+  padding: 0 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 24px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.status, .chat-live {
+  color: #80ffc5;
+  font-size: 12px;
+}
+
+main:not(.stream-layout) {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 18px;
+}
+
+.donate-card {
+  width: min(480px, 100%);
+  padding: 38px;
+  border-radius: 30px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 8px 13px;
+  border-radius: 30px;
+  background: rgba(165,120,255,.2);
+  border: 1px solid rgba(200,170,255,.3);
+  color: #d3baff;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+h1 {
+  margin-top: 23px;
+  font-size: 38px;
+}
+
+h1 span {
+  color: #b69aff;
+}
+
+.subtitle {
+  color: #c0bdd4;
+  margin: 12px 0 30px;
+}
+
+form:not(.chat-form) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  font-size: 13px;
+  color: #e0daf4;
+  margin-top: 8px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 15px;
+  color: white;
+  font: inherit;
+  background: rgba(5,5,25,.35);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 15px;
+  outline: none;
+  transition: .25s;
+}
+
+input:focus, textarea:focus {
+  border-color: #b69aff;
+  box-shadow: 0 0 20px #9870ff44;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #aaa4c1;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+button {
+  padding: 16px;
+  margin-top: 12px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 15px;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(
+    110deg,
+    rgba(145,95,255,.85),
+    rgba(55,175,220,.75)
+  );
+  box-shadow: 0 8px 30px #855aff44;
+  transition: .25s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.2);
+}
+
+.secure {
+  margin-top: 22px;
+  text-align: center;
+  color: #aaa5c2;
+  font-size: 11px;
+}
+
+/* STREAM */
+
+.stream-layout {
+  width: min(1470px, calc(100% - 40px));
+  margin: 35px auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+  gap: 22px;
+}
+
+.player {
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+.live {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  z-index: 3;
+  color: #ff8585;
+  font-size: 13px;
+}
+
+.viewer-count {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  z-index: 3;
+  padding: 9px 14px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.12);
+  backdrop-filter: blur(15px);
+}
+
+.game-video {
+  width: 100%;
+  height: 500px;
+  background: rgba(0,0,0,.35);
+}
+
+.game-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#soundButton {
+  display: block;
+  margin: 15px auto;
+}
+
+.chat-panel {
+  min-width: 0;
+  min-height: 600px;
+  padding: 22px;
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.chat-heading h2 {
+  font-size: 19px;
+}
+
+.chat-messages {
+  flex: 1;
+  min-height: 250px;
+  height: 390px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-message {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  border-radius: 13px;
+  background: rgba(255,255,255,.075);
+  overflow-wrap: anywhere;
+  animation: appear .3s ease;
+}
+
+.chat-message b {
+  color: #c5aaff;
+}
+
+.chat-form {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-form button {
+  flex: 0 0 48px;
+  margin: 0;
+  padding: 0;
+}
+
+.donation-alert {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: min(380px,90%);
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  border-radius: 23px;
+  background: rgba(35,25,65,.75);
+  border: 1px solid rgba(210,180,255,.5);
+  backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: 0 0 45px #9865ff55;
+  z-index: 5;
+}
+
+.donation-icon {
+  font-size: 38px;
+  color: #c5aaff;
+}
+
+.donation-alert p {
+  margin: 6px 0;
+  color: #80ffc5;
+}
+
+.donation-alert span {
+  font-size: 13px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 850px) {
+  .stream-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .game-video {
+    height: 350px;
+  }
+
+  .chat-panel {
+    min-height: 450px;
+  }
+
+  .donate-card {
+    padding: 25px 20px;
+  }
+}
+/* Фиксированный размер чата */
+.chat-panel {
+    height: 420px;
+    min-height: 420px;
+    max-height: 420px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Лента сообщений */
+#chatMessages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+}
+
+/* Поле ввода всегда снизу */
+#chatForm {
+    flex-shrink: 0;
+}

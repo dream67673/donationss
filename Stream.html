@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DashDonate Stream</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="glass topbar">
+  <div class="logo">◆ DashDonate</div>
+  <a href="index.html" style="color:white;text-decoration:none">← Назад</a>
+</header>
+
+<main class="stream-layout">
+
+  <section class="glass player">
+    <div class="live">● LIVE</div>
+    <div class="viewer-count">
+      👁 <span id="viewerCount">128</span> зрителей
+    </div>
+
+    <div class="game-video">
+      <video id="gameVideo" controls autoplay muted playsinline>
+        <source src="gameplay.mp4" type="video/mp4">
+        Видео не найдено.
+      </video>
+    </div>
+
+    <button id="soundButton" type="button">
+      🔊 Включить озвучку донатов
+    </button>
+
+    <div id="donationAlert" class="donation-alert hidden">
+      <div class="donation-icon">◆</div>
+      <div>
+        <strong id="alertName">Player</strong>
+        <p id="alertAmount">Отправил 100 ₽</p>
+        <span id="alertMessage">Сообщение</span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="glass chat-panel">
+    <div class="chat-heading">
+      <h2>Чат стрима</h2>
+      <span class="chat-live">● LIVE</span>
+    </div>
+
+    <div id="chatMessages" class="chat-messages">
+      <div class="chat-message">
+        <b>SYSTEM</b>
+        <span>Добро пожаловать на стрим!</span>
+      </div>
+    </div>
+
+    <form id="chatForm" class="chat-form">
+      <input id="chatInput" placeholder="Написать сообщение..." maxlength="120">
+      <button type="submit">➤</button>
+    </form>
+  </aside>
+
+</main>
+
+<script src="stream.js"></script>
+</body>
+</html>
